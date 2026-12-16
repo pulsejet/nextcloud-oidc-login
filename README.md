@@ -288,7 +288,7 @@ $CONFIG = array (
 'oidc_login_auto_redirect' => true,
 'oidc_login_redir_fallback' => true,
 'oidc_login_attributes' => array(
-	'id' => 'preferred_username',
+	'id' => 'sub',
 	'mail' => 'email',
     'name' => 'name',
     # Add groups and quota if you mapped it
@@ -303,7 +303,7 @@ $CONFIG = array (
 
 **Note:**
 - If necessary, restart Nextcloud to clear the APCu cache for the config file.
-- You can use the above `Mapper` method to map any arbitrary user attribute in Keycloak to output with standard userdata, allowing use of arbitrary fields for `id`, etc.
+- You can use the above `Mapper` method to map any arbitrary user attribute in Keycloak to output with standard userdata, allowing use of arbitrary fields for `id`, etc. The `id` attribute must be a value users cannot choose themselves (such as `sub`), otherwise a user may be able to log in to an existing Nextcloud account with the same name.
 
 #### Configuration for WebDAV access
 
